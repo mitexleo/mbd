@@ -281,7 +281,10 @@ export async function signOut() {
 
 export function checkLogin() {
   if (!currentUser.value) {
-    openSigninDialog()
+    if (useRuntimeConfig().public.singleInstance)
+      useSignIn().oauth()
+    else
+      openSigninDialog()
     return false
   }
   return true

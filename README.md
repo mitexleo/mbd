@@ -1,14 +1,17 @@
 <p align="center">
-  <a href="https://elk.zone" target="_blank" rel="noopener noreferrer">
+  <a href="https://github.com/elk-zone/elk" target="_blank" rel="noopener noreferrer">
     <img width="160" height="160" src="./public/logo.svg" alt="Elk logo">
   </a>
 </p>
 
-<h1 align="center"/>Elk</h1>
+<h1 align="center"/>Elk for mastodon.bd</h1>
 
 <p align="center">
-A nimble Mastodon web client
+A nimble Mastodon web client — a soft fork of <a href="https://github.com/elk-zone/elk">Elk</a> customized for <a href="https://mastodon.bd">mastodon.bd</a>
 </p>
+
+> [!NOTE]
+> This repository is a **soft fork** of [Elk](https://github.com/elk-zone/elk). It is kept close to upstream and only carries the changes needed for [mastodon.bd](https://mastodon.bd): it defaults to the `mastodon.bd` server and is configured as a single-instance client, so users cannot sign in to any other Mastodon instance. The rest of this README is based on the upstream one; unless noted, documentation, community, and support links refer to the upstream Elk project.
 
 <br/>
 <p align="center">
@@ -23,24 +26,22 @@ A nimble Mastodon web client
   </a>
 </p>
 
-We appreciate your feedback and contributions. Check out the [Open Issues](https://github.com/elk-zone/elk/issues) and jump in the action. Join the [Elk discord server](https://chat.elk.zone) to chat with us and learn more about the project.
+We appreciate your feedback and contributions. For bugs or requests specific to this fork, check out the [Open Issues](https://github.com/mitexleo/mbd/issues) and open one here. For Elk itself, see the [upstream issues](https://github.com/elk-zone/elk/issues) and join the [Elk discord server](https://chat.elk.zone).
 
 ## Deployment
 
-### Official Deployment
+This fork is preconfigured for [mastodon.bd](https://mastodon.bd):
 
-The Elk team maintains a deployment at:
-
-- 🦌 Production: [elk.zone](https://elk.zone)
-- 🐙 Canary: [main.elk.zone](https://main.elk.zone) (deploys on every commit to `main` branch)
+- `defaultServer` is set to `mastodon.bd`.
+- `singleInstance` is enabled, so the server picker is removed and users can only sign in to `mastodon.bd`.
 
 ### Self-Host Docker Deployment
 
-In order to host Elk yourself you can use the provided Dockerfile to build a container with elk. Be aware, that Elk only loads properly if the connection is done via SSL/TLS. The Docker container itself does not provide any SSL/TLS handling. You'll have to add this bit yourself.
+In order to host this fork yourself you can use the provided Dockerfile to build a container. Be aware, that Elk only loads properly if the connection is done via SSL/TLS. The Docker container itself does not provide any SSL/TLS handling. You'll have to add this bit yourself.
 One could put Elk behind popular reverse proxies with SSL Handling like Traefik, NGINX etc.
 
-1. checkout source ```git clone https://github.com/elk-zone/elk.git```
-1. got into new source dir: ```cd elk```
+1. checkout source ```git clone https://github.com/mitexleo/mbd.git```
+1. got into new source dir: ```cd mbd```
 1. create local storage directory for settings: ```mkdir elk-storage```
 1. adjust permissions of storage dir: ```sudo chown 911:911 ./elk-storage```
 1. start container: ```docker compose up --build -d```
